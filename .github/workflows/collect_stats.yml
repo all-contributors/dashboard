@@ -27,7 +27,19 @@ jobs:
           APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
         run: node scripts/collect-stats.mjs
 
+      # Branch protection blocks direct pushes to main. The a-c-slater app
+      # is on the ruleset's bypass list, so push with its token.
+      - name: Create a token for a-c-slater
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASEBOT_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASEBOT_APP_PRIVATE_KEY }}
+          permission-contents: write
+
       - name: Commit the CSV files
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -36,6 +48,6 @@ jobs:
             echo "No data changes to commit."
             exit 0
           fi
-          git commit -m "chore(data): record install stats for $(date -u +%F)"
+          git commit -m "chore(data): commit install stats for $(date -u +%F)"
           git pull --rebase origin main
-          git push
+          git push "https://x-access-token:${GH_TOKEN}@github.com/all-contributors/dashboard.git" HEAD:main

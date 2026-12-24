@@ -27,7 +27,18 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/collect-activity.mjs
 
+      # Branch protection blocks direct pushes to main. The dashboard bot app
+      # is on the ruleset's bypass list, so push with its token.
+      - name: Create a token for the dashboard bot
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.DASHBOARD_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.DASHBOARD_BOT_PRIVATE_KEY }}
+
       - name: Commit the CSV file
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -38,4 +49,4 @@ jobs:
           fi
           git commit -m "chore(data): record bot pull request counts for $(date -u +%F)"
           git pull --rebase origin main
-          git push
+          git push "https://x-access-token:${GH_TOKEN}@github.com/all-contributors/dashboard.git" HEAD:main

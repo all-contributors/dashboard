@@ -10,7 +10,8 @@
     <h1>Accounts using the All Contributors bot</h1>
     <p class="subtitle">
       Active installations over time. Each installation is one GitHub user or organization. Hover
-      over the chart to see daily values.
+      over the chart to see daily values. NOTE: data were not collected between nov-dec 2026 so
+      there is a small gap in this chart.
     </p>
     <figure id="installations-chart"></figure>
     <details>
@@ -30,7 +31,8 @@
     <p class="subtitle">
       Each pull request adds someone to a project's contributors list, so this shows how often
       people use the bot. Weeks are grouped by the month they start in. Only public repositories are
-      counted, and the lighter bar is the current month so far. Hover over a bar to see its value.
+      counted, and the lighter bar is the current month so far. NOTE: data were not collected
+      between nov-dec 2026 so there is a small gap in this chart.
     </p>
     <figure id="prs-chart"></figure>
     <details>
@@ -40,6 +42,26 @@
           <tr>
             <th>Month</th>
             <th>Pull requests opened</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </details>
+
+    <h2>Public repositories with an .all-contributorsrc file</h2>
+    <p class="subtitle">
+      Public repositories that still have an .all-contributorsrc file, as found by the daily search
+      in the import repository. GitHub search returns at most 1,000 results at a time, so this count
+      grows as new repositories are found. Hover over the chart to see daily values.
+    </p>
+    <figure id="repo-counts-chart"></figure>
+    <details>
+      <summary>Show the data as a table</summary>
+      <table id="repo-counts-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Repositories with the file</th>
           </tr>
         </thead>
         <tbody></tbody>

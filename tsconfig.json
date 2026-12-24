@@ -1,6 +1,8 @@
 {
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
     "declaration": true,
+    "erasableSyntaxOnly": true,
     "esModuleInterop": true,
     "isolatedDeclarations": true,
     "isolatedModules": true,
@@ -14,5 +16,6 @@
     "strict": true,
     "target": "ES2024",
     "types": ["node"]
-  }
+  },
+  "include": ["scripts", "*.config.ts"]
 }

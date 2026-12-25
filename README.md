@@ -129,9 +129,15 @@ starts in.
   IP allow lists that block the stats requests. They're counted as
   installations, but add no repos or stars.
 - **`run_id` points to different places over time.** Rows recovered from
-  the old logs (2026-08-01 to 2026-10-29) are workflow runs in the
+  the old logs (2026-08-01 to 2026-11-08) are workflow runs in the
   `all-contributors/app` repo. Newer rows are runs in this repo, or
   `local` when someone ran the script by hand.
+- **There's a gap from 2026-11-09 to 2026-12-23.** The old stats
+  workflow stopped running after 2026-11-08, and the weekly
+  `collect_stats.yml` runs in this repo failed until 2026-12-24.
+  GitHub doesn't keep past install or repo counts, so those weeks
+  can't be recovered. `usage.csv` and `top-accounts.csv` have no rows
+  for them. `bot-prs-weekly.csv` has no gap.
 - **`usage.csv` measures reach, not use.** The numbers show how many
   places the bot is installed, not how often anyone calls it. Use
   `bot-prs-weekly.csv` for that.

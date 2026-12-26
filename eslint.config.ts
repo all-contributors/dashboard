@@ -1,20 +1,36 @@
 import js from '@eslint/js';
 import markdown from '@eslint/markdown';
+import { importX } from 'eslint-plugin-import-x';
+import jsonc from 'eslint-plugin-jsonc';
 import packageJson from 'eslint-plugin-package-json';
 import perfectionist from 'eslint-plugin-perfectionist';
 import yml from 'eslint-plugin-yml';
 import { type ConfigObject, defineConfig, globalIgnores } from 'eslint/config';
+import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 const config: ConfigObject[] = defineConfig([
-  globalIgnores(['pnpm-lock.yaml']),
+  globalIgnores(['_site/**', 'pnpm-lock.yaml']),
   { linterOptions: { reportUnusedDisableDirectives: 'error' } },
   {
-    extends: [
-      js.configs.recommended,
-      tseslint.configs.strictTypeChecked,
-      tseslint.configs.stylisticTypeChecked,
-    ],
+    extends: [js.configs.recommended, importX.flatConfigs.recommended],
+    files: ['**/*.{mjs,js,ts}'],
+    languageOptions: { ecmaVersion: 'latest', globals: globals.node },
+    plugins: { perfectionist },
+    rules: {
+      'import-x/default': 'off',
+      'import-x/namespace': 'off',
+      'import-x/no-extraneous-dependencies': 'error',
+      'import-x/no-named-as-default-member': 'off',
+      'import-x/no-unresolved': ['error', { ignore: ['^eslint/', '^https://'] }],
+      'perfectionist/sort-exports': 'error',
+      'perfectionist/sort-named-exports': 'error',
+      'perfectionist/sort-named-imports': 'error',
+    },
+    settings: { perfectionist: { partitionByComment: true, type: 'natural' } },
+  },
+  {
+    extends: [tseslint.configs.strictTypeChecked, tseslint.configs.stylisticTypeChecked],
     files: ['**/*.ts'],
     languageOptions: {
       parserOptions: {
@@ -22,14 +38,14 @@ const config: ConfigObject[] = defineConfig([
         tsconfigRootDir: import.meta.dirname,
       },
     },
-    plugins: { perfectionist },
-    rules: {
-      'perfectionist/sort-exports': 'error',
-      'perfectionist/sort-imports': 'error',
-      'perfectionist/sort-named-exports': 'error',
-      'perfectionist/sort-named-imports': 'error',
-    },
-    settings: { perfectionist: { partitionByComment: true, type: 'natural' } },
+  },
+  {
+    files: ['website/**/*.js'],
+    languageOptions: { globals: globals.browser },
+  },
+  {
+    extends: [jsonc.configs['flat/recommended-with-json']],
+    files: ['**/*.json'],
   },
   {
     extends: [packageJson.configs.recommended, packageJson.configs.stylistic],
@@ -52,6 +68,7 @@ const config: ConfigObject[] = defineConfig([
     extends: [yml.configs['flat/standard'], yml.configs['flat/prettier']],
     files: ['**/*.{yml,yaml}'],
     rules: {
+      'yml/file-extension': ['error', { extension: 'yml' }],
       'yml/sort-sequence-values': ['error', { order: { type: 'asc' }, pathPattern: '^.*$' }],
     },
   },

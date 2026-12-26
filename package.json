@@ -11,7 +11,8 @@
     "dashboard": "mkdir -p _site/data && cp website/* _site/ && cp data/*.csv _site/data/ && serve _site --listen 3000",
     "format": "oxfmt",
     "lint": "eslint .",
-    "prepare": "simple-git-hooks"
+    "prepare": "simple-git-hooks",
+    "typecheck": "tsc"
   },
   "simple-git-hooks": {
     "pre-commit": "npx lint-staged"
@@ -35,6 +36,7 @@
     "oxfmt": "0.84.0",
     "serve": "14.2.8",
     "simple-git-hooks": "2.14.0",
+    "typescript": "6.0.3",
     "typescript-eslint": "8.77.0"
   },
   "packageManager": "pnpm@12.30.1",

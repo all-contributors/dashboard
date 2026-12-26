@@ -62,7 +62,7 @@ and don't measure.
 ### Update the pull request counts
 
 `data/bot-prs-weekly.csv` comes from
-[`scripts/collect-activity.mjs`](scripts/collect-activity.mjs). It only
+[`scripts/collect-activity.ts`](scripts/collect-activity.ts). It only
 reads public search results, so any GitHub token works and you don't need
 the app's credentials. If you have the [GitHub CLI][gh] logged in:
 
@@ -83,7 +83,7 @@ The dashboard is published automatically to GitHub page using GitHub actions on 
 
 ## Work on the data scripts (maintainers only)
 
-[`scripts/collect-stats.mjs`](scripts/collect-stats.mjs) logs in as the All
+[`scripts/collect-stats.ts`](scripts/collect-stats.ts) logs in as the All
 Contributors GitHub App, and collects data about all of the installations across GitHub. It then updates two files: `data/usage.csv` and `data/top-accounts.csv`.
 
 To run this script yourself, you need:
@@ -125,9 +125,9 @@ The app can have several keys at once, and some belong to past
 maintainers. Please reach our to the maintainer team before creating a new key
 or deleting an old one.
 
-### Run the collect-stats.mjs script locally
+### Run the collect-stats.ts script locally
 
-The collect-stats.mjs script reads the App ID and private key from two environment variables:
+The collect-stats.ts script reads the App ID and private key from two environment variables:
 
 | Variable          | Value                               |
 | ----------------- | ----------------------------------- |
@@ -201,21 +201,5 @@ Do this once, before the first deploy:
 2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
 
 The deploy workflow can also be started by hand from the Actions tab.
-
-### Run the backfill again
-
-[`scripts/backfill-stats.mjs`](scripts/backfill-stats.mjs) rebuilt the
-early rows from old Actions logs. That was a one-time step, and the story
-is in the [README](README.md). To run it again you need Node.js and the
-[GitHub CLI][gh], logged in with read access to `all-contributors/app`:
-
-```sh
-node scripts/backfill-stats.mjs
-```
-
-It saves a copy of each log in `raw-logs/`, and on later runs it reads
-those copies instead of downloading again. That folder is gitignored
-because the logs include individual account information, so the raw data is
-not committed to this repository.
 
 [gh]: https://cli.github.com/

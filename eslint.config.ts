@@ -10,7 +10,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 const config: ConfigObject[] = defineConfig([
-  globalIgnores(['_site/**', 'pnpm-lock.yaml']),
+  globalIgnores(['_law_tests/**', '_site/**', 'pnpm-lock.yaml']),
   { linterOptions: { reportUnusedDisableDirectives: 'error' } },
   {
     extends: [js.configs.recommended, importX.flatConfigs.recommended],

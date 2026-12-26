@@ -1,4 +1,4 @@
-# Raw Actions logs saved by scripts/backfill-stats.mjs. They include
+# Raw Actions logs saved by a one-time backfill script. They include
 # error output that names individual installations, so keep them local.
 raw-logs/
 

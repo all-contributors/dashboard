@@ -5,9 +5,9 @@
   "license": "BSD-3-Clause",
   "type": "module",
   "scripts": {
-    "collect": "node scripts/collect-stats.tss",
+    "collect": "node scripts/collect-stats.ts",
     "collect:activity": "node scripts/collect-activity.ts",
-    "collect:test": "node scripts/collect-stats.tss --dry-run --limit 5",
+    "collect:test": "node scripts/collect-stats.ts --dry-run --limit 5",
     "dashboard": "mkdir -p _site/data && cp website/* _site/ && cp data/*.csv _site/data/ && serve _site --listen 3000",
     "format": "oxfmt",
     "lint": "eslint .",

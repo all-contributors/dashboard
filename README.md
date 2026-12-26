@@ -18,12 +18,11 @@ The structure of the repo includes:
 
 - The data files: `data/usage.csv`, `data/top-accounts.csv`, and
   `data/bot-prs-weekly.csv`. See [the data](#the-data) for what's in each
-- [`scripts/collect-stats.mjs`](scripts/collect-stats.mjs), which counts
+- [`scripts/collect-stats.ts`](scripts/collect-stats.ts), which counts
   installations, repositories and stars, and appends the results to the
   CSV files
-- [`scripts/collect-activity.mjs`](scripts/collect-activity.mjs), which
+- [`scripts/collect-activity.ts`](scripts/collect-activity.ts), which
   counts the pull requests the bot opens each week
-- A one-time backfill script that recovered about three months of history that collects the number of installations, repositories and stars associated with those installations from the `stats.yml` workflow. That workflow (as of october 29 2026) is running in the app reposioty daily and takes 3-4 hours to complete. it also is failing when it tries to transfer the data to LogFlare due to a token issue (and we do not have access to it). So instead this workflow repo and dashboard will replace the dated and slow stats.yml workflow in the app repo.
 - A static dashboard in [`website/`](website/), published by the
   [deploy workflow](.github/workflows/deploy_dashboard.yml)
 
@@ -66,11 +65,11 @@ publishes the new numbers. Local viewing is in
 All three files live in [`data/`](data/). They're plain CSV, sorted
 oldest first, so new rows can be appended to the end.
 
-| File                 | What it tracks                       | How often | Written by             |
-| -------------------- | ------------------------------------ | --------- | ---------------------- |
-| `usage.csv`          | Installations and repositories       | Weekly    | `collect-stats.mjs`    |
-| `top-accounts.csv`   | The ten accounts with the most stars | Weekly    | `collect-stats.mjs`    |
-| `bot-prs-weekly.csv` | Pull requests the bot opened         | Weekly    | `collect-activity.mjs` |
+| File                 | What it tracks                       | How often | Written by            |
+| -------------------- | ------------------------------------ | --------- | --------------------- |
+| `usage.csv`          | Installations and repositories       | Weekly    | `collect-stats.ts`    |
+| `top-accounts.csv`   | The ten accounts with the most stars | Weekly    | `collect-stats.ts`    |
+| `bot-prs-weekly.csv` | Pull requests the bot opened         | Weekly    | `collect-activity.ts` |
 
 The first two show the bot's reach: where it's installed. The third
 shows how often people actually use it.
@@ -185,35 +184,20 @@ It had three problems:
   is moving it to a newer Node version.
 
 The data were printed to logs but never saved, which wasted
-time and resources. `scripts/collect-stats.mjs` replaces the action, and
+time and resources. `scripts/collect-stats.ts` replaces the action, and
 the workflow can now run less often.
 
 ### Recovering history from the logs
 
-Because the workflow printed its numbers before failing, the data was
-recovered from the Actions logs (GitHub keeps 90 days of them) using
-[`scripts/backfill-stats.mjs`](scripts/backfill-stats.mjs). This was a
-one-time step. The script is kept for reference and future use.
-
-The script:
-
-1. Lists every run of the stats workflow with the `gh` CLI.
-2. Downloads each log that still exists. Older logs return
-   `HTTP 410 Gone`, which means GitHub has already deleted them.
-3. Picks the four values out of each log.
-4. Writes `data/usage.csv` and `data/top-accounts.csv`.
-
-That recovered **90 runs, from 2026-08-01 to 2026-10-29**. The other 331
-runs on record had already expired.
+Because the workflow printed its numbers before failing, a one-time script
+recovered them from the Actions logs, which GitHub keeps for 90 days. That
+gave us **100 runs, from 2026-08-01 to 2026-11-08**. Older logs had already
+been deleted.
 
 The script was written with Claude Code. A few rows were checked by hand
-against the logs and match, but the full output has not been verified.
-How to run it again is in [DEVELOPMENT.md](DEVELOPMENT.md).
-
-It saves a copy of each log in `raw-logs/`, and on later runs it reads
-those copies instead of downloading again. That folder is gitignored
-because the logs include individual account information, so the raw data
-is not committed to this repository.
+against the logs and match, but the full output has not been verified. It
+isn't in this repo anymore, because running it again would overwrite newer
+data.
 
 ### Credits
 

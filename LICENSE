@@ -31,7 +31,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 Third-party code
 
-scripts/collect-stats.mjs adapts code from gr2m/app-stats-action
+scripts/collect-stats.ts adapts code from gr2m/app-stats-action
 (https://github.com/gr2m/app-stats-action). That code is distributed under
 the ISC License below, and that notice applies to the portions adapted from it.
 

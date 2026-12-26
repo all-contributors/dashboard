@@ -218,8 +218,8 @@ is not committed to this repository.
 ### Credits
 
 The counting logic is adapted from [`gr2m/app-stats-action`][action] by
-Gregor Martynus, under the ISC license. The license notice is at the top
-of the script.
+Gregor Martynus, under the ISC license. The full license notice is in
+[`LICENSE`](LICENSE).
 
 [app]: https://github.com/all-contributors/app
 [stats]: https://github.com/all-contributors/app/blob/main/.github/workflows/stats.yml

@@ -42,16 +42,20 @@ const csvPath = join(rootDir, 'data', 'bot-prs-weekly.csv');
 const dryRun = process.argv.includes('--dry-run');
 const backfill = process.argv.includes('--backfill');
 
-function log(step, message) {
+function log(step: string, message: string): void {
   const clock = new Date().toISOString().slice(11, 19);
   process.stderr.write(`${clock} [${step}] ${message}\n`);
 }
 
-const isoDate = (ms) => new Date(ms).toISOString().slice(0, 10);
+function isoDate(ms: number): string {
+  const date = new Date(ms);
+  const full = date.toISOString();
+  return full.slice(0, 10);
+}
 
 // Mondays as YYYY-MM-DD strings, from start through the last week that
 // has ended (UTC). The current, unfinished week is left out.
-function finishedWeeksFrom(start) {
+function finishedWeeksFrom(start: string): string[] {
   const now = Date.now();
   const weeks = [];
   for (let t = Date.parse(start); t + 7 * DAY_MS <= now; t += 7 * DAY_MS) {
@@ -66,7 +70,7 @@ if (!token) {
   process.exit(1);
 }
 
-const existing = new Map();
+const existing = new Map<string, number>();
 if (existsSync(csvPath)) {
   for (const line of readFileSync(csvPath, 'utf8').trim().split('\n').slice(1)) {
     const [week, count] = line.split(',');
@@ -80,7 +84,8 @@ const toFetch = backfill ? allWeeks : allWeeks.filter((week) => !existing.has(we
 const minutes = Math.ceil((toFetch.length * PAUSE_MS) / 60000);
 log(
   'start',
-  `fetching ${toFetch.length} weeks, about ${minutes} min` + (dryRun ? ' (dry run)' : ''),
+  `fetching ${String(toFetch.length)} weeks, about ${String(minutes)} min` +
+    (dryRun ? ' (dry run)' : ''),
 );
 
 const octokit = new Octokit({ auth: token });
@@ -105,7 +110,7 @@ for (const [index, week] of toFetch.entries()) {
     log('search', `${week}: GitHub returned incomplete results, count may be low`);
   }
   counts.set(week, data.total_count);
-  log('search', `${week}: ${data.total_count}`);
+  log('search', `${week}: ${String(data.total_count)}`);
   // Save as we go, so a long backfill that stops partway keeps its work.
   if (!dryRun && (index + 1) % 50 === 0) write();
 }
@@ -113,5 +118,5 @@ for (const [index, week] of toFetch.entries()) {
 if (dryRun) {
   log('done', 'dry run, file not written');
 } else {
-  log('done', `wrote ${write()} weeks to data/bot-prs-weekly.csv`);
+  log('done', `wrote ${String(write())} weeks to data/bot-prs-weekly.csv`);
 }

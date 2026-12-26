@@ -38,6 +38,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import type { ThrottlingOptions } from '@octokit/plugin-throttling';
 import { App, Octokit } from 'octokit';
 
 // How many installations to fetch at once. The throttling plugin also
@@ -49,7 +50,7 @@ const rootDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dataDir = join(rootDir, 'data');
 const dryRun = process.argv.includes('--dry-run');
 
-function parseLimit(argv) {
+function parseLimit(argv: string[]): number | undefined {
   const index = argv.indexOf('--limit');
   if (index === -1) return undefined;
   const value = Number(argv[index + 1]);
@@ -63,12 +64,12 @@ function parseLimit(argv) {
 const limit = parseLimit(process.argv);
 
 // stderr stays visible when stdout is piped, and flushes a line at a time.
-function log(step, message) {
+function log(step: string, message: string) {
   const clock = new Date().toISOString().slice(11, 19);
   process.stderr.write(`${clock} [${step}] ${message}\n`);
 }
 
-function formatSpan(minutes) {
+function formatSpan(minutes: number) {
   if (minutes < 1) return `${Math.max(1, Math.round(minutes * 60))}s`;
   return `${Math.round(minutes)} min`;
 }
@@ -85,18 +86,18 @@ const TOP_HEADER = ['date', 'run_id', 'rank', 'installation_id', 'login', 'stars
 
 // Retry on rate limits a few times instead of the default single retry,
 // since a run makes thousands of requests.
-const PatientOctokit = Octokit.defaults({
-  throttle: {
-    onRateLimit: (_retryAfter, options, octokit) => {
-      octokit.log.warn(`Rate limited on ${options.method} ${options.url}`);
-      return options.request.retryCount < 3;
-    },
-    onSecondaryRateLimit: (_retryAfter, options, octokit) => {
-      octokit.log.warn(`Secondary rate limit on ${options.method} ${options.url}`);
-      return options.request.retryCount < 3;
-    },
+const throttle: ThrottlingOptions = {
+  onRateLimit: (_retryAfter, options, octokit) => {
+    octokit.log.warn(`Rate limited on ${options.method} ${options.url}`);
+    return options.request.retryCount < 3;
   },
-});
+  onSecondaryRateLimit: (_retryAfter, options, octokit) => {
+    octokit.log.warn(`Secondary rate limit on ${options.method} ${options.url}`);
+    return options.request.retryCount < 3;
+  },
+};
+
+const PatientOctokit = Octokit.defaults({ throttle });
 
 async function getAppStats({ appId, privateKey, limit }) {
   const app = new App({ appId, privateKey, Octokit: PatientOctokit });

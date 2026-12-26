@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "collect": "node scripts/collect-stats.mjs",
-    "collect:activity": "node scripts/collect-activity.mjs",
+    "collect:activity": "node scripts/collect-activity.ts",
     "collect:test": "node scripts/collect-stats.mjs --dry-run --limit 5",
     "dashboard": "mkdir -p _site/data && cp website/* _site/ && cp data/*.csv _site/data/ && serve _site --listen 3000",
     "format": "oxfmt",
@@ -26,6 +26,7 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@eslint/markdown": "9.1.0",
+    "@octokit/plugin-throttling": "^11.0.5",
     "@types/node": "26.6.12",
     "eslint": "10.17.0",
     "eslint-plugin-package-json": "1.15.1",

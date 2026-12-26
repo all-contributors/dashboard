@@ -15,7 +15,7 @@
 //
 // Usage (any GitHub token works; the search API only reads public data):
 //
-//   GITHUB_TOKEN="$(gh auth token)" node scripts/collect-activity.mjs
+//   GITHUB_TOKEN="$(gh auth token)" node scripts/collect-activity.ts
 //
 // By default only finished weeks missing from the file are fetched, since
 // a finished week's count doesn't change. Pass --backfill to fetch every

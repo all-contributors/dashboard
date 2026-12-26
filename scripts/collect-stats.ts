@@ -6,7 +6,7 @@
 //
 // Usage (needs the app's ID and private key):
 //
-//   APP_ID=... APP_PRIVATE_KEY="$(cat key.pem)" node scripts/collect-stats.mjs
+//   APP_ID=... APP_PRIVATE_KEY="$(cat key.pem)" node scripts/collect-stats.ts
 //
 // Pass --dry-run to print the results without writing the CSV files.
 // Pass --limit 5 to fetch only that many installations, so you can check

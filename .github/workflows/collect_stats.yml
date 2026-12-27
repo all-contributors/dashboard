@@ -25,7 +25,7 @@ jobs:
         env:
           APP_ID: ${{ secrets.APP_ID }}
           APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
-        run: node scripts/collect-stats.mjs
+        run: node scripts/collect-stats.ts
 
       # Branch protection blocks direct pushes to main. The a-c-slater app
       # is on the ruleset's bypass list, so push with its token.

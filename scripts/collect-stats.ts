@@ -114,6 +114,7 @@ async function getAppStats(appId: string, privateKey: string, limit: number | un
     (response, done) => {
       const batch = response.data.map(({ id, account, suspended_at }) => ({
         id,
+        // login can be missing: GitHub's types allow no account, and enterprises have no login
         login: account?.login ?? 'unknown',
         suspended: Boolean(suspended_at),
       }));

@@ -13,9 +13,21 @@ const config: ConfigObject[] = defineConfig([
   globalIgnores(['_site/**', 'pnpm-lock.yaml']),
   { linterOptions: { reportUnusedDisableDirectives: 'error' } },
   {
-    extends: [js.configs.recommended, importX.flatConfigs.recommended],
-    files: ['**/*.{mjs,js,ts}'],
-    languageOptions: { ecmaVersion: 'latest', globals: globals.node },
+    extends: [
+      js.configs.recommended,
+      importX.flatConfigs.recommended,
+      tseslint.configs.strictTypeChecked,
+      tseslint.configs.stylisticTypeChecked,
+    ],
+    files: ['**/*.ts'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      globals: globals.node,
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
     plugins: { perfectionist },
     rules: {
       'import-x/default': 'off',
@@ -23,23 +35,24 @@ const config: ConfigObject[] = defineConfig([
       'import-x/no-extraneous-dependencies': 'error',
       'import-x/no-named-as-default-member': 'off',
       'import-x/no-unresolved': ['error', { ignore: ['^eslint/', '^https://'] }],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'ExportAllDeclaration[exported=null]',
+          message: "Do not use 'export * from' statements. Please export individual symbols.",
+        },
+      ],
       'perfectionist/sort-exports': 'error',
       'perfectionist/sort-named-exports': 'error',
       'perfectionist/sort-named-imports': 'error',
+      '@typescript-eslint/consistent-type-exports': 'error',
+      '@typescript-eslint/consistent-type-imports': 'error',
+      '@typescript-eslint/explicit-module-boundary-types': 'error',
     },
     settings: { perfectionist: { partitionByComment: true, type: 'natural' } },
   },
   {
-    extends: [tseslint.configs.strictTypeChecked, tseslint.configs.stylisticTypeChecked],
-    files: ['**/*.ts'],
-    languageOptions: {
-      parserOptions: {
-        projectService: true,
-        tsconfigRootDir: import.meta.dirname,
-      },
-    },
-  },
-  {
+    extends: [js.configs.recommended],
     files: ['website/**/*.js'],
     languageOptions: { globals: globals.browser },
   },

@@ -81,6 +81,21 @@ API allows 30 requests a minute.
 The dashboard is published automatically to GitHub page using GitHub actions on every push to our
 `main` branch. .
 
+## Run the checks
+
+CI runs these on every pull request. To run them yourself:
+
+```sh
+pnpm test       # Run unit tests in "watch mode", with Vitest
+pnpm test run # Run unit tests once
+pnpm typecheck
+pnpm lint
+pnpm format     # Fix code formatting
+```
+
+`pnpm test` keeps running and tests again each time you save. Press `q` to
+stop it or use `pnpm test run` to only run tests once.
+
 ## Work on the data scripts (maintainers only)
 
 [`scripts/collect-stats.ts`](scripts/collect-stats.ts) logs in as the All

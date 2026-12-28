@@ -86,10 +86,11 @@ The dashboard is published automatically to GitHub page using GitHub actions on 
 CI runs these on every pull request. To run them yourself:
 
 ```sh
-pnpm test       # unit tests, with Vitest
+pnpm test       # Run unit tests in "watch mode", with Vitest
+pnpm test run # Run unit tests once
 pnpm typecheck
 pnpm lint
-pnpm format     # fixes the formatting
+pnpm format     # Fix code formatting
 ```
 
 `pnpm test` keeps running and tests again each time you save. Press `q` to

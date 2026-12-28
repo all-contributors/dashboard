@@ -1,8 +1,5 @@
 import { readFile } from 'node:fs/promises';
 
-/** One CSV row, by column name. */
-export type CsvRecord = Record<string, string>;
-
 /**
  * Split CSV text into rows of values.
  *
@@ -72,7 +69,10 @@ export function formatCsvRow(values: readonly string[]): string {
  * @returns One record per row, by column name.
  * @throws When the file is missing, has no rows, or doesn't match `columns`.
  */
-export async function readCsv(path: string, columns: readonly string[]): Promise<CsvRecord[]> {
+export async function readCsv(
+  path: string,
+  columns: readonly string[],
+): Promise<Record<string, string>[]> {
   const [header, ...rows] = parseCsv(await readFile(path, 'utf8'));
 
   if (rows.length === 0) {

@@ -12,6 +12,7 @@
     "format": "oxfmt",
     "lint": "eslint .",
     "prepare": "simple-git-hooks",
+    "test": "vitest",
     "typecheck": "tsc"
   },
   "simple-git-hooks": {
@@ -41,7 +42,8 @@
     "serve": "14.2.8",
     "simple-git-hooks": "2.14.0",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.77.0"
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2"
   },
   "packageManager": "pnpm@12.31.0",
   "engines": {

@@ -94,7 +94,7 @@ pnpm format     # Fix code formatting
 ```
 
 `pnpm test` keeps running and tests again each time you save. Press `q` to
-stop it.
+stop it or use `pnpm test run` to only run tests once.
 
 ## Work on the data scripts (maintainers only)
 

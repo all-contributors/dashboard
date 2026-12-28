@@ -3,7 +3,7 @@ import { defineConfig, type ViteUserConfig } from 'vitest/config';
 const config: ViteUserConfig = defineConfig({
   test: {
     environment: 'node',
-    include: ['{lib,scripts}/**/__tests__/**/*.ts'],
+    include: ['{scripts,src}/**/*.test.ts'],
   },
 });
 

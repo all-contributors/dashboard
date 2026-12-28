@@ -15,5 +15,5 @@
     "target": "ES2024",
     "types": ["node"]
   },
-  "include": ["scripts", "*.config.ts"]
+  "include": ["lib", "scripts", "*.config.ts"]
 }

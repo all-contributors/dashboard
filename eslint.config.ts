@@ -1,5 +1,6 @@
 import js from '@eslint/js';
 import markdown from '@eslint/markdown';
+import vitest from '@vitest/eslint-plugin';
 import { importX } from 'eslint-plugin-import-x';
 import jsonc from 'eslint-plugin-jsonc';
 import packageJson from 'eslint-plugin-package-json';
@@ -50,6 +51,14 @@ const config: ConfigObject[] = defineConfig([
       '@typescript-eslint/explicit-module-boundary-types': 'error',
     },
     settings: { perfectionist: { partitionByComment: true, type: 'natural' } },
+  },
+  {
+    files: ['**/*.test.ts'],
+    plugins: { vitest },
+    rules: {
+      'vitest/prefer-describe-function-title': 'error',
+      'vitest/require-top-level-describe': 'error',
+    },
   },
   {
     extends: [js.configs.recommended],

@@ -211,8 +211,8 @@ importers:
         specifier: 3.4.2
         version: 3.4.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       eslint-plugin-package-json:
-        specifier: 1.15.2
-        version: 1.15.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
+        specifier: 1.15.3
+        version: 1.15.3(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       eslint-plugin-perfectionist:
         specifier: 5.14.0
         version: 5.14.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
@@ -248,9 +248,6 @@ importers:
         version: 5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
 
 packages:
-
-  '@altano/repository-tools@2.1.2':
-    resolution: {integrity: sha512-JjnlgaE/oHmCGwvfLmuB8OSuRfhuYtjRb7P0SVneal/14f0t6bDG3V1BqutqgqwdZPRRnyO8wxxN2XPt7aAhZw==}
 
   '@cacheable/memory@2.2.0':
     resolution: {integrity: sha512-CTLKqLItRCEixEAewD3/j9DB3/o96gpTPD4eJ1v+DGOlxZRZncRQkGYqqnAGCscYd6RNeXfGeiuCphsPtqyIfQ==}
@@ -1216,8 +1213,8 @@ packages:
     peerDependencies:
       eslint: '>=9.38.0'
 
-  eslint-plugin-package-json@1.15.2:
-    resolution: {integrity: sha512-5B+ijxhFw4ojtKZwalRfSMjPygyEQbUfi/nvNuNKG7VD8eDgU8e0jlwMrCBx1+CAxzHT+erJdEmgTXEDJAFYag==}
+  eslint-plugin-package-json@1.15.3:
+    resolution: {integrity: sha512-37UjGQj00mbmTqxKtufEt3tu0/H7WmqBGLNxgsB6X6e8Ncq6urAiRJFMBDP5It32x/SlJ3E2NaGXe/i1q3UcNQ==}
     engines: {node: ^22.22.2 || >=24.15.0}
     peerDependencies:
       '@eslint/json': '>=1.0.0'
@@ -2160,8 +2157,6 @@ packages:
 
 snapshots:
 
-  '@altano/repository-tools@2.1.2': {}
-
   '@cacheable/memory@2.2.0':
     dependencies:
       '@cacheable/utils': 2.5.0
@@ -2991,9 +2986,8 @@ snapshots:
     transitivePeerDependencies:
       - '@eslint/json'
 
-  eslint-plugin-package-json@1.15.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)):
+  eslint-plugin-package-json@1.15.3(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)):
     dependencies:
-      '@altano/repository-tools': 2.1.2
       '@types/estree': 1.0.10
       change-case: 5.4.4
       detect-indent: 8.0.0
